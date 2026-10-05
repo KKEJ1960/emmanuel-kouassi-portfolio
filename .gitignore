@@ -1,0 +1,11 @@
+node_modules
+dist
+.vercel
+.env*
+.DS_Store
+!.env.example
+
+# Outils locaux de l assistant de code
+.agents
+.claude
+skills-lock.json

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>CV — Emmanuel KOUASSI · Développeur IA, Web &amp; Mobile</title>
+    <meta name="description" content="Curriculum vitae d'Emmanuel KOUASSI, développeur IA, Web &amp; Mobile." />
+    <meta name="theme-color" content="#2f4a68" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <nav class="actions" aria-label="Actions du CV">
+      <a class="action" href="/">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M13 8H3M7 4 3 8l4 4" />
+        </svg>
+        <span>Retour au portfolio</span>
+      </a>
+      <button class="action action--primary" type="button" data-download>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10" />
+        </svg>
+        <span data-download-label>Télécharger en PDF</span>
+      </button>
+    </nav>
+
+    <div class="sheet-wrap">
+      <div class="cv" data-cv></div>
+    </div>
+    <noscript>
+      <p style="text-align: center; padding: 24px">Activez JavaScript pour afficher le CV.</p>
+    </noscript>
+
+    <script type="module" src="/src/cv/main.js"></script>
+  </body>
+</html>

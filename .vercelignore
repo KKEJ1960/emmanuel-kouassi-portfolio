@@ -1,0 +1,9 @@
+# Fichiers jamais envoyés à Vercel (le build est fait sur leurs serveurs)
+node_modules
+dist
+.vercel
+.env*
+.DS_Store
+.agents
+.claude
+skills-lock.json

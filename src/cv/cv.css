@@ -1,0 +1,555 @@
+/* ==================================================================
+   CV — feuille A4 (écran + impression), une colonne sur mobile
+   Les tailles de texte sont en em : --fit les réduit si le contenu
+   dépasse une page (calculé dans main.js).
+   ================================================================== */
+:root {
+  --side: #2f4a68;
+  --side-text: #ffffff;
+  --side-muted: #d6dde6;
+  --side-line: #97a5b4;
+  --main: #f1f2f4;
+  --ink: #1f2933;
+  --muted: #59636f;
+  --accent: #2f6aa3;
+  --line: #c5cbd3;
+  --desk: #e3e6ea; /* fond autour de la feuille */
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+
+html {
+  background: var(--desk);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+ul {
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==================================================================
+   Barre d'actions
+   ================================================================== */
+.actions {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px max(16px, calc((100% - 210mm) / 2));
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font: 600 14px/1 'Inter', system-ui, sans-serif;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.action:hover {
+  text-decoration: none;
+  border-color: rgba(15, 23, 42, 0.4);
+}
+.action svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+.action--primary {
+  border-color: var(--side);
+  background: var(--side);
+  color: #fff;
+}
+.action--primary:hover {
+  border-color: #243a52;
+  background: #243a52;
+}
+.action[aria-busy='true'] {
+  cursor: progress;
+  opacity: 0.8;
+}
+
+/* ==================================================================
+   Feuille A4
+   ================================================================== */
+.sheet-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 28px 16px 56px;
+}
+.cv {
+  --fit: 1;
+  flex: none; /* garde 210 mm même sur un écran étroit (mesure A4) */
+  display: grid;
+  grid-template-columns: 33% 67%;
+  grid-template-rows: minmax(0, 1fr);
+  width: 210mm;
+  height: 297mm;
+  overflow: hidden;
+  background: var(--main);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08), 0 18px 50px rgba(15, 23, 42, 0.16);
+  font-size: calc(8.8pt * var(--fit));
+  line-height: 1.38;
+}
+
+/* ---------- Colonne gauche ---------- */
+.cv-side {
+  min-width: 0;
+  overflow: hidden;
+  padding: 9mm 7mm 8mm;
+  background: var(--side);
+  color: var(--side-text);
+}
+.cv-photo-wrap {
+  margin-bottom: 2mm;
+}
+.cv-photo {
+  width: 34mm;
+  height: 34mm;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 0.8mm solid rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+}
+.cv-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: photo-in 0.4s ease both;
+}
+@keyframes photo-in {
+  from {
+    opacity: 0;
+  }
+}
+.side-title {
+  display: flex;
+  align-items: center;
+  gap: 2.5mm;
+  margin: 1.5em 0 0.7em;
+  font-size: 1.3em;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--side-text);
+}
+.side-title::after {
+  content: '';
+  flex: 1;
+  height: 0.25mm;
+  background: var(--side-line);
+}
+.cv-side > .cv-block:first-child .side-title {
+  margin-top: 0;
+}
+
+.contact-list {
+  display: grid;
+  gap: 0.55em;
+  font-size: 0.9em;
+  line-height: 1.3;
+}
+.contact-list li {
+  display: grid;
+  grid-template-columns: 3.3mm minmax(0, 1fr);
+  column-gap: 2.2mm;
+  align-items: start;
+}
+.contact-list svg {
+  width: 3.3mm;
+  height: 3.3mm;
+  margin-top: 0.05em;
+}
+.contact-list a,
+.contact-list span {
+  overflow-wrap: anywhere;
+}
+
+.skill-group + .skill-group {
+  margin-top: 0.6em;
+}
+.skill-group h3 {
+  font-size: 0.92em;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.skill-group p {
+  margin-top: 0.1em;
+  font-size: 0.88em;
+  line-height: 1.42;
+  color: var(--side-muted);
+}
+
+.lang-list,
+.interest-list {
+  display: grid;
+  gap: 0.3em;
+  font-size: 0.9em;
+}
+.lang-list strong {
+  font-weight: 600;
+}
+.lang-list span {
+  color: var(--side-muted);
+}
+.interest-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 2mm;
+}
+.interest-list li::before {
+  content: '';
+  flex: none;
+  width: 1.3mm;
+  height: 1.3mm;
+  background: var(--side-text);
+  transform: translateY(-0.12em);
+}
+
+/* ---------- Partie droite ---------- */
+.cv-main {
+  min-width: 0;
+  overflow: hidden;
+  padding: 10mm 9mm 8mm;
+}
+.cv-name {
+  font-size: 2.75em;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+.cv-fullname {
+  margin-top: 0.3em;
+  font-size: 0.95em;
+  color: var(--muted);
+}
+.cv-title {
+  margin-top: 0.45em;
+  font-size: 1.25em;
+  font-weight: 600;
+  color: var(--side);
+}
+.cv-search {
+  margin-top: 0.3em;
+  font-size: 0.95em;
+  font-weight: 600;
+  color: var(--accent);
+}
+.main-title {
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+  margin: 1.25em 0 0.6em;
+  font-size: 1.28em;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.main-title::after {
+  content: '';
+  flex: 1;
+  height: 0.25mm;
+  background: var(--line);
+}
+.cv-profile p {
+  line-height: 1.45;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 24mm minmax(0, 1fr);
+  column-gap: 3.5mm;
+}
+.entry + .entry {
+  margin-top: 0.8em;
+}
+.entry-dates {
+  padding-top: 0.12em;
+  font-size: 0.84em;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.entry-role {
+  font-size: 1.02em;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.entry-org {
+  font-size: 0.95em;
+  color: var(--muted);
+}
+.entry-org .org {
+  font-weight: 600;
+  color: var(--accent);
+}
+.entry-bullets {
+  display: grid;
+  gap: 0.15em;
+  margin-top: 0.25em;
+}
+.entry-bullets li {
+  position: relative;
+  padding-left: 1.05em;
+  font-size: 0.95em;
+  line-height: 1.4;
+}
+.entry-bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0.2em;
+  top: 0.55em;
+  width: 0.34em;
+  height: 0.34em;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.entry-tech {
+  margin-top: 0.3em;
+  font-size: 0.9em;
+  color: var(--muted);
+}
+.entry-tech strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+.entry-desc {
+  margin-top: 0.1em;
+  font-size: 0.95em;
+  line-height: 1.4;
+}
+
+/* ==================================================================
+   Mobile : une seule colonne
+   (.force-a4 est posée brièvement par main.js pour mesurer la version A4)
+   ================================================================== */
+@media screen and (max-width: 860px) {
+  html:not(.force-a4) .sheet-wrap {
+    display: block;
+    padding: 0;
+  }
+  html:not(.force-a4) .cv {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    box-shadow: none;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  html:not(.force-a4) .cv-side,
+  html:not(.force-a4) .cv-main {
+    display: contents;
+  }
+  /* Bandeaux : identité + contact (bleu), parcours (gris), compétences (bleu) */
+  html:not(.force-a4) .cv-side > *,
+  html:not(.force-a4) .cv-identity {
+    padding: 0 20px 22px;
+    background: var(--side);
+    color: var(--side-text);
+  }
+  html:not(.force-a4) .cv-main > :not(.cv-identity) {
+    padding: 0 20px 6px;
+    background: var(--main);
+  }
+  html:not(.force-a4) .cv-photo-wrap {
+    order: 1;
+    margin: 0;
+    padding-top: 28px;
+    padding-bottom: 16px;
+  }
+  html:not(.force-a4) .cv-photo {
+    width: 128px;
+    height: 128px;
+    border-width: 3px;
+  }
+  html:not(.force-a4) .cv-identity {
+    order: 2;
+    text-align: center;
+  }
+  html:not(.force-a4) .cv.no-photo .cv-identity {
+    padding-top: 28px;
+  }
+  html:not(.force-a4) .cv-name {
+    font-size: 2.1em;
+  }
+  html:not(.force-a4) .cv-fullname {
+    color: var(--side-muted);
+  }
+  html:not(.force-a4) .cv-title {
+    color: #fff;
+  }
+  html:not(.force-a4) .cv-search {
+    color: #cfe1f5;
+  }
+  html:not(.force-a4) .cv-contact {
+    order: 3;
+    padding-bottom: 28px;
+  }
+  html:not(.force-a4) .cv-contact .side-title {
+    margin-top: 0;
+  }
+  html:not(.force-a4) .cv-profile {
+    order: 4;
+    padding-top: 8px;
+  }
+  html:not(.force-a4) .cv-xp {
+    order: 5;
+  }
+  html:not(.force-a4) .cv-edu {
+    order: 6;
+  }
+  html:not(.force-a4) .cv-projects {
+    order: 7;
+    padding-bottom: 28px;
+  }
+  html:not(.force-a4) .cv-skills {
+    order: 8;
+    padding-top: 8px;
+  }
+  html:not(.force-a4) .cv-langs {
+    order: 9;
+  }
+  html:not(.force-a4) .cv-interests {
+    order: 10;
+    padding-bottom: 40px;
+  }
+  html:not(.force-a4) .contact-list li {
+    grid-template-columns: 18px minmax(0, 1fr);
+    column-gap: 10px;
+  }
+  html:not(.force-a4) .contact-list svg {
+    width: 16px;
+    height: 16px;
+    margin-top: 0.1em;
+  }
+  html:not(.force-a4) .entry {
+    grid-template-columns: 1fr;
+  }
+  html:not(.force-a4) .entry-dates {
+    padding: 0;
+    color: var(--muted);
+  }
+  html:not(.force-a4) .entry-dates br {
+    display: none;
+  }
+  html:not(.force-a4) .entry + .entry {
+    margin-top: 1.1em;
+  }
+  html:not(.force-a4) .interest-list li::before {
+    width: 6px;
+    height: 6px;
+  }
+  .actions .action span {
+    white-space: nowrap;
+  }
+}
+
+@media screen and (max-width: 420px) {
+  .action {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+}
+
+/* ==================================================================
+   Impression : une page A4, sans la barre d'actions
+   ================================================================== */
+@page {
+  size: A4;
+  margin: 0;
+}
+@media print {
+  html,
+  body {
+    width: 210mm;
+    background: none;
+  }
+  .actions {
+    display: none !important;
+  }
+  .sheet-wrap {
+    display: block;
+    padding: 0;
+  }
+  .cv {
+    box-shadow: none;
+    break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .cv * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .cv-photo img {
+    animation: none;
+  }
+  a:hover {
+    text-decoration: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-photo img {
+    animation: none;
+  }
+}

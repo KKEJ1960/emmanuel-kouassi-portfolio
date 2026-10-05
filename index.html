@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kouassi Kacou Emmanuel Jaïrus | Développeur Web, Mobile &amp; IA</title>
+    <meta
+      name="description"
+      content="Portfolio de Kouassi Kacou Emmanuel Jaïrus, développeur IA, web et mobile. Applications utilisées en conditions réelles, comme une borne de satisfaction client déployée dans deux hôtels en Côte d'Ivoire."
+    />
+    <meta name="author" content="Kouassi Kacou Emmanuel Jaïrus" />
+    <meta name="theme-color" content="#0e0c10" />
+    <meta name="color-scheme" content="dark" />
+
+    <link rel="canonical" href="https://emmanuel-kouassi-portfolio.vercel.app/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://emmanuel-kouassi-portfolio.vercel.app/" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="Kouassi Kacou Emmanuel Jaïrus" />
+    <meta property="og:title" content="Kouassi Kacou Emmanuel Jaïrus | Développeur Web, Mobile &amp; IA" />
+    <meta
+      property="og:description"
+      content="Je construis des applications qui servent vraiment, et j'y ajoute de l'IA quand elle a du sens."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Kouassi Kacou Emmanuel Jaïrus | Développeur Web, Mobile &amp; IA" />
+    <meta
+      name="twitter:description"
+      content="Je construis des applications qui servent vraiment, et j'y ajoute de l'IA quand elle a du sens."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Clash Display + Satoshi (Fontshare), Instrument Serif + Caveat (Google Fonts) -->
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
+    <!-- Écriture manuscrite : uniquement les lettres des deux annotations (fichier de quelques Ko) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&text=c%27estmoid%C3%A9fler%E2%80%99%20&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Aller au contenu</a>
+
+    <!-- Écran de chargement -->
+    <div class="loader" id="loader" role="status" aria-live="polite">
+      <div class="loader__inner">
+        <span class="loader__brand">Bienvenue</span>
+        <span class="loader__pct"><span id="loader-pct">0</span>%</span>
+        <span class="loader__bar"><span id="loader-bar"></span></span>
+        <span class="sr-only">Chargement du portfolio</span>
+      </div>
+    </div>
+
+    <canvas id="webgl" role="img" aria-label="Avatar 3D de Jaïrus, assis à son bureau dans une petite pièce"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="cursor" aria-hidden="true"></div>
+    <div class="progress" aria-hidden="true"><span></span></div>
+
+    <!-- Navigation -->
+    <header class="nav">
+      <a class="nav__brand" href="#hero" data-scroll-to aria-label="Kouassi Kacou Emmanuel Jaïrus, retour en haut de page">
+        <span class="nav__brand-full">Emmanuel Kouassi</span>
+        <span class="nav__brand-short">E. Kouassi</span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <button class="burger" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Ouvrir le menu">
+          <span></span><span></span>
+        </button>
+        <ul class="nav__menu" id="nav-menu">
+          <li><a class="link" href="#about" data-scroll-to data-nav-link="about">À propos</a></li>
+          <li><a class="link" href="#work" data-scroll-to data-nav-link="work">Projets</a></li>
+          <li><a class="link" href="#contact" data-scroll-to data-nav-link="contact">Contact</a></li>
+          <li class="nav__menu-cv"><a class="link" href="/cv">Mon CV</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <aside class="socials" aria-label="Réseaux et contact">
+      <ul class="socials__list" data-socials></ul>
+    </aside>
+
+    <a class="cv-btn" href="/cv" aria-label="Voir mon CV">
+      CV
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 12 12 4M5.5 4H12v6.5" />
+      </svg>
+    </a>
+
+    <main id="main">
+      <!-- ACCUEIL -->
+      <section id="hero" class="section hero" aria-label="Présentation">
+        <div class="hero__text">
+          <p class="hero__kicker" data-intro data-reveal="fade">Kouassi Kacou Emmanuel Jaïrus</p>
+          <h1 class="hero__title" data-intro data-reveal="words">
+            Je construis des applications qui servent <em class="serif">vraiment</em>, et j'y ajoute de l'IA quand
+            elle a du <span class="scribble">sens<svg class="scribble__line" viewBox="0 0 120 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11c18-5 36-7 56-6 20 1 38 3 58-3" /></svg></span>.
+          </h1>
+          <p class="hero__sub" data-intro data-reveal="fade">
+            Développeur IA, web &amp; mobile. En formation DEVIA à l'EPSI Paris. J'ai déjà livré des outils utilisés en
+            conditions réelles, comme une borne de satisfaction client déployée dans deux hôtels en Côte d'Ivoire.
+          </p>
+          <div class="hero__actions" data-intro data-reveal="fade">
+            <a class="btn" href="#work" data-scroll-to>Voir les projets</a>
+            <a class="link link--arrow" href="#contact" data-scroll-to>Me contacter</a>
+          </div>
+        </div>
+
+        <!-- Petites notes posées autour de la pièce 3D (décoratives) -->
+        <div class="hero__notes" aria-hidden="true">
+          <div class="note note--a"><span class="note__label">En ce moment</span>DEVIA · EPSI Paris</div>
+          <div class="note note--b"><span class="note__label">Déployé</span>Borne d'avis, 2 hôtels</div>
+          <div class="note note--c"><span class="note__label">Réalisés</span><span><span data-projects-count>6</span> projets</span></div>
+        </div>
+        <div class="annotation" aria-hidden="true">
+          <span class="annotation__text">c'est moi 👋</span>
+          <svg class="annotation__arrow" viewBox="0 0 120 90" fill="none">
+            <path d="M8 10c30-6 62 6 78 30 9 13 12 26 12 40" />
+            <path d="M88 68l10 13 9-15" />
+          </svg>
+        </div>
+
+        <p class="hero__coords">Paris <span aria-hidden="true">·</span> Yamoussoukro</p>
+        <a class="scroll-hint link" href="#about" data-scroll-to aria-label="Défiler vers la section À propos">défiler</a>
+      </section>
+
+      <!-- À PROPOS -->
+      <section id="about" class="section about" aria-labelledby="about-title">
+        <div class="about__inner">
+          <p class="section-num" aria-hidden="true">01</p>
+          <h2 class="section-label" id="about-title" data-reveal="fade">À propos</h2>
+          <p class="about__lead" data-reveal="words">
+            Développeur web, mobile et IA, je transforme des besoins concrets en applications utiles, fiables et
+            agréables à utiliser. De la borne de satisfaction client pour un grand hôtel ivoirien aux plateformes de
+            gestion, je développe des produits complets : interface, back-end, base de données et déploiement.
+            Curieux et rigoureux, j'intègre aujourd'hui l'intelligence artificielle dans mes projets pour automatiser,
+            analyser et créer plus de valeur. Je travaille aussi bien en autonomie qu'en équipe, avec Git et des
+            méthodes agiles.
+          </p>
+          <dl class="facts" data-reveal="fade">
+            <div><dt>Basé en</dt><dd>Île-de-France</dd></div>
+            <div><dt>Formation</dt><dd>DEVIA, EPSI Paris</dd></div>
+            <div><dt>Ouvert à</dt><dd>alternance, stage, CDI, freelance</dd></div>
+          </dl>
+        </div>
+        <ul class="stats" data-stats data-reveal="fade"></ul>
+      </section>
+
+      <!-- CE QUE JE FAIS -->
+      <section id="skills" class="section skills" aria-labelledby="skills-title">
+        <header class="skills__head">
+          <p class="section-num" aria-hidden="true">02</p>
+          <h2 class="skills__title" id="skills-title" data-reveal="words">Ce que je fais</h2>
+          <p class="skills__intro" data-reveal="fade">
+            Deux métiers qui se complètent : construire des applications solides, et y intégrer l'IA là où elle fait
+            gagner du temps.
+          </p>
+        </header>
+        <div class="skills__list" data-skills></div>
+      </section>
+
+      <!-- PROJETS -->
+      <section id="work" class="section work" aria-labelledby="work-title">
+        <header class="work__head">
+          <p class="section-num" aria-hidden="true">03</p>
+          <h2 class="work__title" id="work-title" data-reveal="words">Projets</h2>
+          <p class="work__intro" data-work-intro data-reveal="fade"></p>
+        </header>
+        <div class="work__grid">
+          <div class="projects" data-projects></div>
+          <aside class="stack" aria-labelledby="stack-title" data-reveal="fade">
+            <h3 class="stack__title" id="stack-title">Stack technique</h3>
+            <p class="stack__note">Ce que j'utilise réellement, avec le nombre de projets où on le retrouve.</p>
+            <div data-stack></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="section contact" aria-labelledby="contact-title">
+        <div class="contact__inner">
+          <p class="section-num" aria-hidden="true">04</p>
+          <h2 class="contact__title" id="contact-title" data-reveal="words">Travaillons <em class="serif">ensemble</em>.</h2>
+          <p class="contact__lead" data-reveal="fade">Un projet, un stage, un poste ou une mission freelance ? Parlons-en.</p>
+          <div class="contact__email" data-reveal="fade">
+            <a class="contact__mail link" href="mailto:kouassikacouemmanuel58@gmail.com" data-email-link>kouassikacouemmanuel58@<wbr />gmail.com</a>
+            <button class="copy-btn link" type="button" data-copy-email>
+              <span data-copy-label>Copier</span>
+            </button>
+            <span class="sr-only" aria-live="polite" data-copy-status></span>
+          </div>
+          <div class="contact__links" data-reveal="fade" data-contact-links></div>
+        </div>
+        <footer class="footer">
+          <span>© 2026 Kouassi Kacou Emmanuel Jaïrus</span>
+          <span>Fait avec Three.js &amp; GSAP</span>
+          <a class="link" href="/confidentialite">Confidentialité</a>
+          <a class="link" href="#hero" data-scroll-to>Haut de page</a>
+        </footer>
+      </section>
+    </main>
+
+    <!-- Modale projet -->
+    <dialog class="modal" id="project-modal" aria-labelledby="modal-title" data-lenis-prevent>
+      <button class="modal__close" type="button" data-modal-close aria-label="Fermer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+      <div class="modal__inner">
+        <div class="modal__content" data-modal-content></div>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

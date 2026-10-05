@@ -58,8 +58,11 @@ confidentialite.html  Page Confidentialité (/confidentialite)
 
 ## Déploiement (Vercel)
 
-Le dossier est lié au projet Vercel `emmanuel-kouassi-portfolio` (dossier `.vercel/`, créé par `vercel link`).
-Le build est fait chez Vercel (`npm run build` → `dist/`), selon `vercel.json`.
+Le code est sur GitHub (dépôt privé `KKEJ1960/emmanuel-kouassi-portfolio`), relié au projet Vercel
+`emmanuel-kouassi-portfolio`. Le build est fait chez Vercel (`npm run build` → `dist/`), selon `vercel.json`.
+
+- Chaque `git push` sur `main` met le site en ligne automatiquement.
+- Un push sur une autre branche crée un déploiement de prévisualisation (le site public ne change pas).
 
 ### Mettre à jour le CV
 
@@ -68,15 +71,21 @@ Le build est fait chez Vercel (`npm run build` → `dist/`), selon `vercel.json`
 3. Mettre en ligne :
 
    ```bash
-   vercel --prod
+   git add -A
+   git commit -m "Mise à jour du CV"
+   git push
    ```
 
+   (`vercel --prod` fonctionne toujours pour publier directement depuis le dossier, sans passer par GitHub.)
+
 Même chose pour le portfolio (`src/data/projects.js`, `src/data/site.js`, etc.).
+Pour les vidéos de projets, ajouter dans `public/videos/` les fichiers `<id>.mp4` et/ou `<id>.webm` avec
+`<id>-poster.jpg` (ids : `sonapie`, `borne-hotel-president`, `borne-hp-resort`), puis pousser.
 
 ### Bon à savoir
 
 - `vercel` sans `--prod` crée seulement un déploiement de prévisualisation (protégé par Vercel) ;
-  seul `vercel --prod` met à jour le site public.
+  seuls `vercel --prod` et un push sur `main` mettent à jour le site public.
 - Revenir à la version précédente : `vercel rollback <url-du-déploiement>` (liste des déploiements : `vercel ls`).
 - `/assets/*` et `/models/*` sont mis en cache 1 an. Les fichiers de `/assets` changent de nom à chaque build,
   mais pas ceux de `/models` : pour remplacer l'avatar, donner un nouveau nom au fichier (ex. `avatar-v2.glb`)

@@ -57,6 +57,10 @@ function cvChunks() {
       text: join(`${e.degree}, ${e.school} (${e.location}), ${e.dates}.`, list(e.bullets)),
     })),
     {
+      title: 'Certificats de formation',
+      text: list((cv.certificates || []).map((c) => `${c.name}, ${c.detail}`)),
+    },
+    {
       title: 'Compétences',
       text: cv.skills.map((g) => `${g.group} : ${g.items.join(', ')}`).join('\n'),
     },

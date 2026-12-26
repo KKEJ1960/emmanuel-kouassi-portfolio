@@ -103,7 +103,7 @@ export const cv = {
       name: 'Kioku',
       description:
         "carnet d'animés vus et à voir ; objectif : proposer chaque jour des titres selon les goûts de l'utilisateur, avec un réseau de neurones.",
-      tech: '',
+      tech: 'React, TypeScript, Python, FastAPI, Supabase',
     },
     {
       name: 'Assistant IA du portfolio',

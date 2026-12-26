@@ -123,7 +123,7 @@ function initVideos(root) {
 
 const STACK_GROUPS = [
   ['Interface', ['JavaScript', 'TypeScript', 'React', 'Vite', 'Tailwind CSS', 'Framer Motion', 'shadcn/ui', 'Chart.js', 'Recharts', 'MapLibre', 'PWA']],
-  ['Serveur & données', ['Node.js', 'Express', 'Python', 'FastAPI', 'MySQL', 'PostgreSQL', 'Supabase', 'Prisma', 'Socket.IO', 'JWT', 'Zod', 'Multer', 'Cloudinary', 'API Brevo', 'API OpenAgenda', 'Upstash Redis', 'Vercel Functions']],
+  ['Serveur & données', ['Node.js', 'Express', 'Python', 'FastAPI', 'MySQL', 'PostgreSQL', 'Supabase', 'Prisma', 'Socket.IO', 'JWT', 'Zod', 'Multer', 'Cloudinary', 'API Brevo', 'API OpenAgenda', 'API AniList', 'API DeepL', 'Upstash Redis', 'Vercel Functions']],
   ['IA', ['Gemini API', 'RAG', 'Embeddings']],
   ['IoT & outillage', ['MQTT', 'Mosquitto', 'ESP32', 'Docker', 'Tests automatisés']],
 ];

@@ -34,7 +34,7 @@ export const projects = [
   },
   {
     id: 'kioku',
-    category: 'Application web · Deep learning',
+    category: 'PWA · Python · Deep learning',
     illustration: 'swipe', // couverture animée (src/covers.js), affichée sans vidéo
     accent: '#f0583f',
     title: 'Kioku 記憶',
@@ -42,13 +42,14 @@ export const projects = [
     description:
       "À force d'enchaîner les animés, on oublie leurs noms. Kioku (« mémoire » en japonais) les garde : on tape un nom, l'affiche et le résumé arrivent tout seuls, et l'animé se range dans « Vu » ou « À voir ». Le cœur du projet est un réseau de neurones dont le but est d'apprendre les goûts de chacun pour proposer chaque jour quelques animés à faire défiler, à garder ou à passer d'un geste.",
     features: [
-      'Recherche par nom, avec affiche et résumé récupérés automatiquement',
-      'Listes « Vu » et « À voir », dans un univers d’encre, de papier et de tampons japonais',
+      'Recherche qui tolère les fautes de frappe, grâce à un index de titres construit pour le projet',
+      'Fiches complètes : affiche, bande-annonce et résumé traduit en français, gardé en base',
+      'Carnet personnel avec compte : « Vu », « À voir », note sur 10, dans un univers d’encre et de tampons japonais',
       'Objectif IA : un réseau de neurones entraîné pour recommander selon les goûts de chaque utilisateur',
       'Objectif au quotidien : une sélection du jour à trier d’un geste, annoncée par une notification',
     ],
-    stack: [],
-    role: 'Projet personnel : idée, conception de l’application, direction artistique et système de recommandation.',
+    stack: ['React', 'TypeScript', 'Python', 'FastAPI', 'Vite', 'PWA', 'Supabase', 'PostgreSQL', 'API AniList', 'API DeepL', 'Tests automatisés'],
+    role: 'Projet personnel : idée, direction artistique, interface, API Python testée, base de données et recherche.',
     team: false,
     image: '',
     colors: ['#9f2d1c', '#140d0b'],

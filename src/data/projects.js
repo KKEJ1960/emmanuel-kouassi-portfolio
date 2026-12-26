@@ -6,9 +6,54 @@
 // - demoUrl : lien de démo ; le bouton « Voir la démo » n'apparaît que s'il est rempli
 // - team    : true affiche le badge « Projet d'équipe »
 // - media   : vidéos de public/videos/<id>.mp4|.webm + <id>-poster.jpg (plusieurs = alternance automatique)
+// - repo    : nom du dépôt GitHub s'il diffère de `id` (évite un doublon avec la synchronisation GitHub)
 // - category / illustration / accent : libellé, couverture animée (sans vidéo) et couleur de la carte
 
 export const projects = [
+  {
+    id: 'findly',
+    category: 'PWA · Temps réel',
+    illustration: 'meet', // couverture animée (src/covers.js), affichée sans vidéo
+    accent: '#ff5c1f',
+    title: 'Findly',
+    subtitle: 'Retrouver un ami dans la foule, seulement s’il est d’accord',
+    description:
+      "Se retrouver dans une gare ou un festival finit souvent en échange de messages « t'es où ? ». Avec Findly, on lance une recherche, l'ami reçoit une notification et choisit de se montrer ou non. S'il accepte, chacun voit l'autre s'approcher en temps réel jusqu'aux retrouvailles. Les positions passent par un canal privé et ne sont jamais enregistrées. L'application propose aussi les sorties autour de soi, à partir des événements publiés sur OpenAgenda en Île-de-France.",
+    features: [
+      'Recherche entre amis avec accord obligatoire, notifications push et position partagée en temps réel',
+      'Guidage dans l’application, à pied ou en transports, jusqu’à l’ami ou au lieu',
+      'Onglet « Sortir » : événements publics proches, invitation d’amis et sorties prévues',
+      'Vie privée : positions jamais stockées, accès protégé ligne par ligne (RLS), blocage et mode fantôme',
+    ],
+    stack: ['React', 'TypeScript', 'Vite', 'PWA', 'Supabase', 'PostgreSQL', 'MapLibre', 'API OpenAgenda', 'Tests automatisés'],
+    role: 'Projet personnel, de l’idée à la mise en ligne : conception, interface, base de données, temps réel et sécurité.',
+    team: false,
+    image: '',
+    colors: ['#c2410c', '#1c0f08'],
+    demoUrl: 'https://findly-sigma.vercel.app',
+  },
+  {
+    id: 'kioku',
+    category: 'Application web · Deep learning',
+    illustration: 'swipe', // couverture animée (src/covers.js), affichée sans vidéo
+    accent: '#f0583f',
+    title: 'Kioku 記憶',
+    subtitle: 'Un carnet pour ne plus oublier les animés que l’on a vus',
+    description:
+      "À force d'enchaîner les animés, on oublie leurs noms. Kioku (« mémoire » en japonais) les garde : on tape un nom, l'affiche et le résumé arrivent tout seuls, et l'animé se range dans « Vu » ou « À voir ». Le cœur du projet est un réseau de neurones dont le but est d'apprendre les goûts de chacun pour proposer chaque jour quelques animés à faire défiler, à garder ou à passer d'un geste.",
+    features: [
+      'Recherche par nom, avec affiche et résumé récupérés automatiquement',
+      'Listes « Vu » et « À voir », dans un univers d’encre, de papier et de tampons japonais',
+      'Objectif IA : un réseau de neurones entraîné pour recommander selon les goûts de chaque utilisateur',
+      'Objectif au quotidien : une sélection du jour à trier d’un geste, annoncée par une notification',
+    ],
+    stack: [],
+    role: 'Projet personnel : idée, conception de l’application, direction artistique et système de recommandation.',
+    team: false,
+    image: '',
+    colors: ['#9f2d1c', '#140d0b'],
+    demoUrl: '',
+  },
   {
     id: 'borne-satisfaction',
     media: [
@@ -127,6 +172,7 @@ export const projects = [
   },
   {
     id: 'assistant-ia',
+    repo: 'emmanuel-kouassi-portfolio',
     category: 'IA générative · RAG',
     illustration: 'retrieval', // couverture animée (src/covers.js), affichée sans vidéo
     accent: '#c084fc',

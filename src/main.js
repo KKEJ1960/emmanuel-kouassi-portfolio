@@ -7,6 +7,7 @@ import { initAnimations } from './animations.js';
 import { initChat } from './chat.js';
 import {
   renderContent,
+  loadGithubProjects,
   initModal,
   initAccordion,
   initCopyEmail,
@@ -67,6 +68,13 @@ if (finePointer && !reducedMotion) {
   initCursor();
   initTilt();
 }
+
+/* Projets publiés sur GitHub : ajoutés après l'affichage, sans bloquer la page */
+loadGithubProjects().then((cards) => {
+  if (!cards.length) return;
+  if (finePointer && !reducedMotion) initTilt(cards);
+  ScrollTrigger.refresh(); // la page est plus haute
+});
 
 /* Écran de chargement */
 const loaderEl = document.getElementById('loader');

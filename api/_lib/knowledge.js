@@ -2,6 +2,7 @@
 // par scripts/build-knowledge.js dans api/_data/knowledge.json.
 import { readFileSync } from 'node:fs';
 import { embed } from './gemini.js';
+import { neutralize } from './prompt.js';
 
 const FILE = new URL('../_data/knowledge.json', import.meta.url);
 let cache = null;
@@ -46,4 +47,4 @@ export function fullProfile() {
 
 /** Met en forme les morceaux pour le prompt. */
 export const formatContext = (chunks) =>
-  chunks.map((c) => `[${c.source} · ${c.title}]\n${c.text}`).join('\n\n');
+  chunks.map((c) => neutralize(`[${c.source} · ${c.title}]\n${c.text}`)).join('\n\n');

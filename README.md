@@ -34,6 +34,7 @@ src/
   chat.js / chat.css  Assistant IA : bouton, panneau, streaming, rendu Markdown sécurisé
   data/knowledge-extra.md  Infos complémentaires pour l'assistant (recherche, méthode, disponibilité)
 api/
+  projets.js          Projets GitHub portant le topic « portfolio »
   chat.js             Fonction serverless : validation, limites, RAG, Gemini en streaming
   _lib/               Gemini, base de connaissances, prompt, limites, sécurité
   _data/knowledge.json  Morceaux du profil + embeddings (généré)
@@ -44,10 +45,10 @@ confidentialite.html  Page Confidentialité (/confidentialite)
   data/projects.js    Contenu des projets (demoUrl, image, team…)
   data/site.js        E-mail, WhatsApp, GitHub, LinkedIn
   data/cv.js          TOUT le contenu du CV (page /cv + PDF)
-  cv/main.js          Rendu de la page CV, ajustement à une page A4, bouton PDF
-  cv/pdf.js           PDF avec pdfmake (même mise en page, texte sélectionnable)
-  cv/shared.js        Couleurs, icônes et helpers communs page / PDF
-  cv/cv.css           Feuille A4, version mobile, styles d'impression
+  cv/main.js          Rendu de la page CV, bouton PDF
+  cv/pdf.js           PDF avec pdfmake (une page A4, une colonne, texte lisible par les ATS)
+  cv/shared.js        Sections et textes communs à la page et au PDF
+  cv/cv.css           Feuille, version mobile, styles d'impression
 ```
 
 ## À compléter
@@ -56,9 +57,37 @@ confidentialite.html  Page Confidentialité (/confidentialite)
 - `src/data/projects.js` → `demoUrl` (affiche « Voir la démo ») et `image` (capture, sinon dégradé).
 - `src/data/cv.js` → `linkedin`, `search` (alternance), et les missions des stages Aqualine et HP Resort.
 
+## Ajouter un projet depuis GitHub (automatique)
+
+1. Le dépôt doit être public, sur le compte `KKEJ1960`.
+2. Sur la page du dépôt, roue dentée à côté de « About » : écrire une description, puis ajouter le topic `portfolio`.
+   Les autres topics (`react`, `python`…) deviennent les technologies affichées, et le champ « Website » le bouton « Voir la démo ».
+3. Le projet apparaît sur le site en une heure environ, sans toucher au code ni redéployer. L'assistant IA le connaît aussi.
+
+Pour le retirer, enlever le topic. Les dépôts sans ce topic (TP, essais) ne sont jamais affichés.
+
+Facultatif : un fichier `portfolio.json` à la racine du dépôt pour soigner la fiche (tous les champs sont facultatifs) :
+
+```json
+{
+  "titre": "Nom affiché",
+  "accroche": "Une phrase",
+  "description": "Le besoin, la solution, le résultat",
+  "categorie": "Data · Python",
+  "role": "Ce que j'ai fait",
+  "fonctionnalites": ["…"],
+  "technologies": ["Python", "Pandas"],
+  "ordre": 1
+}
+```
+
+Fonctionnement : la page appelle `/api/projets` (`api/projets.js`), qui interroge l'API GitHub côté serveur et garde le
+résultat une heure en cache. Un projet déjà décrit dans `src/data/projects.js` n'est pas affiché deux fois.
+Si GitHub ne répond pas, la page garde simplement les projets écrits à la main.
+
 ## Déploiement (Vercel)
 
-Le code est sur GitHub (dépôt privé `KKEJ1960/emmanuel-kouassi-portfolio`), relié au projet Vercel
+Le code est sur GitHub (dépôt `KKEJ1960/emmanuel-kouassi-portfolio`), relié au projet Vercel
 `emmanuel-kouassi-portfolio`. Le build est fait chez Vercel (`npm run build` → `dist/`), selon `vercel.json`.
 
 - Chaque `git push` sur `main` met le site en ligne automatiquement.

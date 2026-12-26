@@ -22,14 +22,20 @@ const videos = existsSync(videosDir)
   : [];
 
 /**
- * En local (npm run dev / preview), sert la fonction serverless /api/chat comme le ferait Vercel.
+ * En local (npm run dev / preview), sert les fonctions serverless /api/chat et /api/projets comme le ferait Vercel.
  * Les variables (GEMINI_API_KEY…) restent côté Node : elles ne sont jamais injectées dans le bundle.
  */
 function localApi() {
+  const files = {
+    '/api/chat': resolve(import.meta.dirname, 'api/chat.js'),
+    '/api/projets': resolve(import.meta.dirname, 'api/projets.js'),
+  };
   const handle = (load) => async (req, res, next) => {
-    if (!req.url.startsWith('/api/chat')) return next();
+    const route = req.url.split('?')[0];
+    const file = Object.hasOwn(files, route) ? files[route] : null;
+    if (!file) return next();
     try {
-      const mod = await load();
+      const mod = await load(file);
       const chunks = [];
       for await (const c of req) chunks.push(c);
       const headers = new Headers();
@@ -54,19 +60,18 @@ function localApi() {
       }
       res.end();
     } catch (err) {
-      console.error('[api/chat]', err);
+      console.error(`[${route}]`, err);
       res.statusCode = 500;
       res.end();
     }
   };
-  const file = resolve(import.meta.dirname, 'api/chat.js');
   return {
     name: 'local-api',
     configureServer(server) {
-      server.middlewares.use(handle(() => server.ssrLoadModule(file)));
+      server.middlewares.use(handle((file) => server.ssrLoadModule(file)));
     },
     configurePreviewServer(server) {
-      server.middlewares.use(handle(() => import(pathToFileURL(file).href)));
+      server.middlewares.use(handle((file) => import(pathToFileURL(file).href)));
     },
   };
 }
@@ -74,7 +79,7 @@ function localApi() {
 export default defineConfig(({ mode }) => {
   // Variables serveur (non préfixées VITE_) pour la fonction locale ; jamais exposées au navigateur
   const env = loadEnv(mode, import.meta.dirname, '');
-  for (const key of ['GEMINI_API_KEY', 'GEMINI_MODEL', 'GEMINI_EMBEDDING_MODEL', 'GEMINI_THINKING_LEVEL', 'UPSTASH_REDIS_REST_URL', 'UPSTASH_REDIS_REST_TOKEN', 'KV_REST_API_URL', 'KV_REST_API_TOKEN', 'OWNER_CODE']) {
+  for (const key of ['GEMINI_API_KEY', 'GEMINI_MODEL', 'GEMINI_EMBEDDING_MODEL', 'GEMINI_THINKING_LEVEL', 'UPSTASH_REDIS_REST_URL', 'UPSTASH_REDIS_REST_TOKEN', 'KV_REST_API_URL', 'KV_REST_API_TOKEN', 'OWNER_CODE', 'GITHUB_TOKEN']) {
     if (env[key] && !process.env[key]) process.env[key] = env[key];
   }
 

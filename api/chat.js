@@ -2,6 +2,8 @@
 import { z } from 'zod';
 import { generateStream, generateOnce } from './_lib/gemini.js';
 import { retrieve, fullProfile, formatContext } from './_lib/knowledge.js';
+import { githubChunks } from './_lib/github.js';
+import { projects } from '../src/data/projects.js';
 import { QUESTION_PROMPT, OFFER_PROMPT, buildQuestion, buildOffer } from './_lib/prompt.js';
 import { allowRequest } from './_lib/ratelimit.js';
 import { isAllowedOrigin, isOwner, visitorKey } from './_lib/security.js';
@@ -66,13 +68,15 @@ export async function POST(request) {
   let systemInstruction;
   let contents;
   try {
+    // Projets ajoutés via GitHub (ceux déjà décrits à la main sont exclus)
+    const fromGithub = await githubChunks(projects.map((p) => p.repo || p.id));
     if (body.mode === 'offer') {
       systemInstruction = OFFER_PROMPT;
-      contents = buildOffer({ offer: body.offer, context: formatContext(fullProfile()) });
+      contents = buildOffer({ offer: body.offer, context: formatContext([...fullProfile(), ...fromGithub]) });
     } else {
       systemInstruction = QUESTION_PROMPT;
       const chunks = await retrieve(body.question, 4);
-      contents = buildQuestion({ question: body.question, history: body.history, context: formatContext(chunks) });
+      contents = buildQuestion({ question: body.question, history: body.history, context: formatContext([...chunks, ...fromGithub]) });
     }
   } catch (err) {
     console.error('Préparation du contexte impossible', err);

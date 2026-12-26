@@ -122,8 +122,8 @@ function initVideos(root) {
 /* ------------------------------------------------------------------ */
 
 const STACK_GROUPS = [
-  ['Interface', ['JavaScript', 'TypeScript', 'React', 'Vite', 'Tailwind CSS', 'Framer Motion', 'shadcn/ui', 'Chart.js', 'Recharts', 'PWA']],
-  ['Serveur & données', ['Node.js', 'Express', 'Python', 'FastAPI', 'MySQL', 'PostgreSQL', 'Prisma', 'Socket.IO', 'JWT', 'Zod', 'Multer', 'Cloudinary', 'API Brevo', 'Upstash Redis', 'Vercel Functions']],
+  ['Interface', ['JavaScript', 'TypeScript', 'React', 'Vite', 'Tailwind CSS', 'Framer Motion', 'shadcn/ui', 'Chart.js', 'Recharts', 'MapLibre', 'PWA']],
+  ['Serveur & données', ['Node.js', 'Express', 'Python', 'FastAPI', 'MySQL', 'PostgreSQL', 'Supabase', 'Prisma', 'Socket.IO', 'JWT', 'Zod', 'Multer', 'Cloudinary', 'API Brevo', 'API OpenAgenda', 'Upstash Redis', 'Vercel Functions']],
   ['IA', ['Gemini API', 'RAG', 'Embeddings']],
   ['IoT & outillage', ['MQTT', 'Mosquitto', 'ESP32', 'Docker', 'Tests automatisés']],
 ];
@@ -156,19 +156,15 @@ export function renderContent() {
     .join('');
 
   // Chiffres : tous tirés des données
-  document.querySelectorAll('[data-projects-count]').forEach((el) => (el.textContent = projects.length));
   const hotels = (projects.find((p) => p.id === 'borne-satisfaction')?.media || []).length;
   const stats = [
-    [projects.length, 'projets menés de l’analyse à la mise en ligne'],
+    [projects.length, 'projets conçus et développés'],
     [cv.experience.length, 'stages en entreprise, en Côte d’Ivoire'],
     [hotels, 'hôtels équipés de ma borne de satisfaction'],
   ].filter(([n]) => n > 0);
   document.querySelector('[data-stats]').innerHTML = stats
     .map(([n, label]) => `<li class="stat"><span class="stat__value">${pad(n)}</span><span class="stat__label">${esc(label)}</span></li>`)
     .join('');
-
-  document.querySelector('[data-work-intro]').textContent =
-    `${projects.length} projets, du besoin de départ à la mise en production. Cliquez sur un projet pour lire le détail.`;
 
   // « Ce que je fais » : deux domaines, technologies issues du CV
   const group = (name) => cv.skills.find((g) => g.group === name)?.items || [];
@@ -183,7 +179,7 @@ export function renderContent() {
       id: 'skill-ai',
       title: 'Intelligence artificielle',
       text: "Des assistants qui répondent à partir de vrais documents (RAG), de l'analyse de données, de l'automatisation. Intégrés à des produits, pas en démo isolée.",
-      items: [...group('IA & Données'), 'Gemini API', 'RAG', 'Embeddings'],
+      items: [...new Set([...group('IA & Données'), 'Gemini API', 'RAG', 'Embeddings'])],
     },
   ];
   document.querySelector('[data-skills]').innerHTML = domains
@@ -208,6 +204,19 @@ export function renderContent() {
     )
     .join('');
 
+  renderCounts();
+
+  document.querySelector('[data-projects]').innerHTML = projects.map(cardMarkup).join('');
+  initProjectMedia(document.querySelector('[data-projects]'));
+}
+
+/** Nombre de projets et stack technique : recalculés quand un projet arrive de GitHub */
+function renderCounts() {
+  document.querySelectorAll('[data-projects-count]').forEach((el) => (el.textContent = projects.length));
+  document.querySelector('[data-stats] .stat__value').textContent = pad(projects.length);
+  document.querySelector('[data-work-intro]').textContent =
+    `${projects.length} projets, du besoin de départ au code. Cliquez sur un projet pour lire le détail.`;
+
   // Stack technique (colonne à côté des projets)
   const counts = stackCounts();
   const known = new Set(STACK_GROUPS.flatMap(([, list]) => list));
@@ -221,26 +230,63 @@ export function renderContent() {
         .join('')}</ul></div>`;
     })
     .join('');
+}
 
-  // Projets : tailles volontairement différentes
-  const SIZES = ['xl', 'tall', 'md', 'md', 'wide', 'narrow'];
-  document.querySelector('[data-projects]').innerHTML = projects
-    .map((p, i) => {
-      const [c1, c2] = p.colors || ['#7c5cff', '#16131a'];
-      return `
+// Tailles volontairement différentes
+const SIZES = ['xl', 'tall', 'md', 'md', 'wide', 'narrow'];
+
+function cardMarkup(p, i) {
+  const [c1, c2] = p.colors || ['#7c5cff', '#16131a'];
+  return `
       <article class="project-card project-card--${SIZES[i] || 'md'}" data-project-card="${esc(p.id)}" style="--c1:${esc(c1)};--c2:${esc(c2)};--pa:${esc(p.accent || '#7c5cff')}">
         <div class="project-card__media" data-media-box>${mediaMarkup(p)}</div>
         <div class="project-card__body">
           <p class="project-card__meta"><span class="project-card__num">${pad(i + 1)}</span><span>${esc(p.category || '')}</span>${p.team ? '<span class="project-card__team">en équipe</span>' : ''}</p>
           <h3 class="project-card__title"><button class="project-card__open" type="button" data-project="${esc(p.id)}" aria-haspopup="dialog">${esc(p.title)}</button></h3>
           <p class="project-card__subtitle">${esc(p.subtitle)}</p>
-          <p class="project-card__stack">${p.stack.slice(0, 4).map(esc).join(' · ')}</p>
+          ${p.stack.length ? `<p class="project-card__stack">${p.stack.slice(0, 4).map(esc).join(' · ')}</p>` : ''}
         </div>
       </article>`;
-    })
-    .join('');
+}
 
-  initProjectMedia(document.querySelector('[data-projects]'));
+/* ------------------------------------------------------------------ */
+/* Projets venus de GitHub (topic « portfolio ») : /api/projets         */
+/* ------------------------------------------------------------------ */
+
+const GITHUB_LOOKS = [
+  { accent: '#8b9cff', colors: ['#3730a3', '#0f1024'] },
+  { accent: '#34d399', colors: ['#047857', '#061a14'] },
+  { accent: '#fb923c', colors: ['#9a3412', '#1d0f08'] },
+  { accent: '#f9a8d4', colors: ['#9d174d', '#210a16'] },
+];
+
+/**
+ * Ajoute à la suite les dépôts GitHub qui ne sont pas déjà décrits à la main dans projects.js.
+ * Renvoie les cartes créées. En cas de souci (API absente, hors ligne), la page reste telle quelle.
+ */
+export async function loadGithubProjects() {
+  try {
+    const res = await fetch('/api/projets');
+    if (!res.ok) return [];
+    const { projects: remote } = await res.json();
+    const known = new Set(projects.map((p) => (p.repo || p.id).toLowerCase()));
+    const added = remote
+      .filter((p) => !known.has(p.repo.toLowerCase()))
+      .map((p, i) => ({ ...p, id: `github-${p.repo}`, illustration: 'branches', ...GITHUB_LOOKS[i % GITHUB_LOOKS.length] }));
+    if (!added.length) return [];
+
+    const first = projects.length;
+    projects.push(...added);
+    const batch = document.createElement('div');
+    batch.innerHTML = added.map((p, i) => cardMarkup(p, first + i)).join('');
+    initProjectMedia(batch);
+    const cards = [...batch.children];
+    document.querySelector('[data-projects]').append(...cards);
+    renderCounts();
+    return cards;
+  } catch {
+    return [];
+  }
 }
 
 /** Cartes : vidéos différées, alternance multi-vidéo, couvertures animées seulement à l'écran */
@@ -287,20 +333,21 @@ export function initModal({ onOpen = () => {}, onClose = () => {} } = {}) {
         <p class="modal__meta"><span>${pad(i + 1)}</span><span>${esc(p.category || '')}</span>${p.team ? '<span>en équipe</span>' : ''}</p>
         <h2 class="modal__title" id="modal-title">${esc(p.title)}</h2>
         <p class="modal__subtitle">${esc(p.subtitle)}</p>
-        <p class="modal__desc">${esc(p.description)}</p>
+        ${p.description && p.description !== p.subtitle ? `<p class="modal__desc">${esc(p.description)}</p>` : ''}
         <div class="modal__grid">
-          <div>
+          ${p.features.length ? `<div>
             <h3 class="modal__h">Fonctionnalités clés</h3>
             <ul class="modal__features">${p.features.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
-          </div>
+          </div>` : ''}
           <div>
-            <h3 class="modal__h">Mon rôle</h3>
-            <p class="modal__role">${esc(p.role)}</p>
-            <h3 class="modal__h">Stack technique</h3>
-            <ul class="tags">${p.stack.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+            ${p.role ? `<h3 class="modal__h">Mon rôle</h3>
+            <p class="modal__role">${esc(p.role)}</p>` : ''}
+            ${p.stack.length ? `<h3 class="modal__h">Stack technique</h3>
+            <ul class="tags">${p.stack.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
           </div>
         </div>
         ${p.demoUrl ? `<a class="btn modal__demo" href="${esc(p.demoUrl)}" target="_blank" rel="noopener">Voir la démo</a>` : ''}
+        ${p.repoUrl ? `<a class="btn modal__demo" href="${esc(p.repoUrl)}" target="_blank" rel="noopener">Voir le code</a>` : ''}
       </div>
     `;
     dialog.showModal();
@@ -521,8 +568,8 @@ export function initCursor() {
 /* Légère inclinaison des cartes au survol                              */
 /* ------------------------------------------------------------------ */
 
-export function initTilt() {
-  document.querySelectorAll('.project-card').forEach((card) => {
+export function initTilt(cards = document.querySelectorAll('.project-card')) {
+  cards.forEach((card) => {
     const rx = gsap.quickTo(card, 'rotationX', { duration: 0.6, ease: 'power3.out' });
     const ry = gsap.quickTo(card, 'rotationY', { duration: 0.6, ease: 'power3.out' });
     gsap.set(card, { transformPerspective: 1400 });

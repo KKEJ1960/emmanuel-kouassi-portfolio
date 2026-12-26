@@ -115,7 +115,53 @@ function retrieval(a) {
     <rect class="cov-type" ${delay(1.8)} x="266" y="134" width="68" height="7" rx="3.5" fill="${C.ink}" fill-opacity=".45"/>`;
 }
 
-const COVERS = { rating, housing, sensors, calendar, documents, retrieval };
+/* Findly : deux repères de part et d'autre d'une foule, le chemin se trace entre eux */
+function meet(a) {
+  const crowd = [];
+  for (let r = 0; r < 6; r++) {
+    for (let c = 0; c < 11; c++) {
+      crowd.push(`<circle cx="${50 + c * 30 + (r % 2) * 15}" cy="${42 + r * 36}" r="3.2" fill="${C.cream}" fill-opacity=".16"/>`);
+    }
+  }
+  const pin = (x, y, color, d) => `
+    <circle class="cov-pop" ${delay(d)} cx="${x}" cy="${y - 22}" r="34" fill="${color}" fill-opacity=".16"/>
+    <path d="M${x} ${y}c-14-16-19-24-19-32a19 19 0 0 1 38 0c0 8-5 16-19 32z" fill="${color}"/>
+    <circle cx="${x - 6}" cy="${y - 33}" r="2.8" fill="${C.ink}"/><circle cx="${x + 6}" cy="${y - 33}" r="2.8" fill="${C.ink}"/>
+    <path d="M${x - 6} ${y - 25}q6 5 12 0" fill="none" stroke="${C.ink}" stroke-width="2" stroke-linecap="round"/>`;
+  return `${crowd.join('')}
+    <path d="M92 196C150 226 168 120 220 132S280 150 306 98" fill="none" stroke="${C.cream}" stroke-opacity=".2" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+    <path class="cov-draw" d="M92 196C150 226 168 120 220 132S280 150 306 98" fill="none" stroke="${a}" stroke-width="4" stroke-linecap="round" pathLength="1"/>
+    ${pin(92, 196, a, 0)}${pin(306, 98, C.cream, 1.4)}`;
+}
+
+/* Kioku : une pile de fiches que l'on trie, un tampon « vu » (済) */
+function swipe(a) {
+  const card = (x, rot, opacity) =>
+    `<rect x="${x}" y="48" width="112" height="160" rx="8" fill="${C.cream}" fill-opacity="${opacity}" transform="rotate(${rot} ${x + 56} 128)"/>`;
+  return `${card(112, -10, 0.16)}${card(176, 9, 0.28)}
+    <rect x="144" y="44" width="112" height="164" rx="8" fill="${C.cream}"/>
+    <rect x="154" y="54" width="92" height="98" rx="4" fill="${C.ink}"/>
+    <circle cx="214" cy="86" r="17" fill="${a}"/>
+    <path d="M154 152l30-42 20 24 14-14 28 32z" fill="${C.cream}" fill-opacity=".28"/>
+    <rect class="cov-type" ${delay(0.3)} x="154" y="164" width="76" height="8" rx="4" fill="${C.ink}" fill-opacity=".75"/>
+    <rect class="cov-type" ${delay(0.6)} x="154" y="180" width="52" height="6" rx="3" fill="${C.ink}" fill-opacity=".35"/>
+    <g class="cov-pop" ${delay(1)}><g transform="rotate(-12 250 190)">
+      <rect x="228" y="168" width="44" height="44" rx="6" fill="${a}"/>
+      <text x="250" y="200" text-anchor="middle" font-size="28" font-weight="700" fill="${C.cream}" font-family="'Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP',serif">済</text>
+    </g></g>
+    <path class="cov-draw" ${delay(0.8)} d="M288 128h46m-14-13 14 13-14 13" fill="none" stroke="${a}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
+    <path class="cov-draw" ${delay(1.6)} d="M112 128H66m14-13-14 13 14 13" fill="none" stroke="${C.cream}" stroke-opacity=".5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>`;
+}
+
+/* Projets venus de GitHub : l'historique d'un dépôt, une branche qui part et revient */
+function branches(a) {
+  const dot = (x, y, color, d) => `<circle class="cov-pop" ${delay(d)} cx="${x}" cy="${y}" r="10" fill="${color}"/>`;
+  return `<path d="M48 170h304" stroke="${C.cream}" stroke-opacity=".28" stroke-width="4" stroke-linecap="round"/>
+    <path class="cov-draw" d="M112 170C146 170 140 92 178 92h54c38 0 32 78 66 78" fill="none" stroke="${a}" stroke-width="4" stroke-linecap="round" pathLength="1"/>
+    ${dot(76, 170, C.cream, 0)}${dot(112, 170, C.cream, 0.3)}${dot(182, 92, a, 0.8)}${dot(230, 92, a, 1.2)}${dot(298, 170, C.cream, 1.7)}${dot(336, 170, C.cream, 2)}`;
+}
+
+const COVERS = { rating, housing, sensors, calendar, documents, retrieval, meet, swipe, branches };
 
 /** SVG de la couverture animée d'un projet (chaîne vide si aucune) */
 export function cover(project) {

@@ -41,25 +41,20 @@ export const cv = {
     },
     {
       dates: '05/2025 – 08/2025',
-      role: "Développeur d'applications, stage",
+      role: 'Stagiaire développeur',
       company: 'Aqualine (transport maritime)',
       location: "Abidjan, Côte d'Ivoire",
-      // ⚠ Missions génériques proposées : remplace-les par ce que tu as réellement fait.
-      bullets: [
-        'Recueil des besoins des équipes et rédaction de spécifications fonctionnelles',
-        "Participation au développement et à la maintenance d'applications de gestion internes : évolutions, corrections et tests",
-      ],
+      // Missions à ajouter par Emmanuel
+      bullets: [],
       tech: '',
     },
     {
       dates: '05/2024 – 08/2024',
-      role: 'Développeur web, stage',
+      role: 'Stagiaire développeur',
       company: 'HP Resort (hôtel 5 étoiles)',
       location: "Yamoussoukro, Côte d'Ivoire",
-      // ⚠ Missions génériques proposées : remplace-les par ce que tu as réellement fait.
-      bullets: [
-        "Analyse des processus de l'hôtel, développement d'outils web internes et assistance aux utilisateurs",
-      ],
+      // Missions à ajouter par Emmanuel
+      bullets: [],
       tech: '',
     },
   ],

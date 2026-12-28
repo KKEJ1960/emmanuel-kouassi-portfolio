@@ -27,6 +27,7 @@ public/
   models/avatar.glb   ← optionnel (sinon personnage provisoire)
 src/
   main.js             Orchestration : Lenis, chargement, navigation, suivi du regard
+  analytics.js        Mesure d'audience sans cookies (Vercel Web Analytics), en production seulement
   scene.js            Scène Three.js : lumières, bureau, chaise, personnage, regard, respiration, clignement
   animations.js       ScrollTrigger : plans caméra par section, activités, révélations de texte, compteurs
   ui.js               Rendu des projets, modale, accordéon, copie e-mail, burger, curseur, tilt, état de la navigation

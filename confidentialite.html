@@ -30,7 +30,7 @@
     <main>
       <a class="back" href="/">← Retour au portfolio</a>
       <h1>Confidentialité</h1>
-      <p class="updated">Dernière mise à jour : octobre 2026</p>
+      <p class="updated">Dernière mise à jour : décembre 2026</p>
 
       <section>
         <h2>Responsable du site</h2>
@@ -43,9 +43,22 @@
       <section>
         <h2>Données collectées</h2>
         <p>
-          Le portfolio ne demande aucun compte, n'utilise pas de cookies et ne contient pas d'outil de mesure
-          d'audience. Le site est hébergé par Vercel, qui peut traiter des données techniques de connexion (adresse IP,
+          Le portfolio ne demande aucun compte et n'utilise pas de cookies. Le site est hébergé par Vercel, qui peut traiter des données techniques de connexion (adresse IP,
           navigateur) pour assurer le service. Les polices de caractères sont chargées depuis Google Fonts et Fontshare (votre adresse IP leur est donc transmise, comme pour tout site qui utilise ces services).
+        </p>
+      </section>
+
+      <section id="audience">
+        <h2>Mesure d'audience</h2>
+        <p>
+          Le portfolio utilise Vercel Web Analytics pour savoir combien de personnes le visitent. Cet outil n'utilise pas
+          de cookies : les visiteurs sont distingués par une empreinte calculée à partir de la requête, supprimée après
+          24 heures.
+        </p>
+        <p>
+          Les données enregistrées sont anonymes : page consultée, date et heure, site de provenance, localisation
+          approximative (pays, région, ville), type d'appareil, système et navigateur. Elles servent uniquement à établir
+          des statistiques de visite.
         </p>
       </section>
 
@@ -65,5 +78,6 @@
         <p>Merci de ne pas partager d'informations personnelles ou sensibles avec l'assistant.</p>
       </section>
     </main>
+    <script type="module" src="/src/analytics.js"></script>
   </body>
 </html>
